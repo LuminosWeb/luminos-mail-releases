@@ -1,0 +1,8 @@
+Mise à jour automatique (application Windows)
+- Quand une nouvelle version sort, un bouton violet apparaît dans l'en-tête.
+  Un clic, une confirmation : l'application se ferme, se met à jour et se
+  rouvre.
+- L'application vérifie au démarrage, puis toutes les 3 heures. Sans nouvelle
+  version, rien ne s'affiche.
+- Chaque installateur est signé. Un fichier modifié est refusé.
+- Les comptes, brouillons et réglages sont conservés.

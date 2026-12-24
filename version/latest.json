@@ -1,0 +1,11 @@
+{
+  "version": "1.8.0",
+  "notes": "Mise à jour automatique (application Windows)\n- Quand une nouvelle version sort, un bouton violet apparaît dans l'en-tête.\n  Un clic, une confirmation : l'application se ferme, se met à jour et se\n  rouvre.\n- L'application vérifie au démarrage, puis toutes les 3 heures. Sans nouvelle\n  version, rien ne s'affiche.\n- Chaque installateur est signé. Un fichier modifié est refusé.\n- Les comptes, brouillons et réglages sont conservés.",
+  "pub_date": "2026-12-24T12:27:08.362Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRaGZCOEp3L2ViNUJCdzlxS2h6b25DL2RlUkd5eHovT0tMd056S1NhTk9weVN1VDF2UmNDQkdRS3FOSUhEV3RWUUw4U3I3SHJUZnhXbEo2QTJDUCs0bjk1ellNY1lEaGdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE1MjI4CWZpbGU6THVtaW5vcyBNYWlsXzEuOC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjguMApYeGxJQ2FJV2pmdUNZME5QdGRVejc3TldiSXlKK1RsM2wyMTlLS0IrUW41SmZCVmQxVVNacjVjaHI0MDRCMVFBRXpHOElzdVg2ZzhEdXpuaWdUUGJCZz09Cg==",
+      "url": "https://github.com/LuminosWeb/luminos-mail-releases/releases/download/v1.8.0/Luminos-Mail-Setup.exe"
+    }
+  }
+}
