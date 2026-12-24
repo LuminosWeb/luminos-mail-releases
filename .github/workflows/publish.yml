@@ -1,0 +1,30 @@
+# Turns the content of version/ into a release. That folder is written by
+# `npm run publish:windows` in the private repository, which builds and signs.
+name: Publication
+on:
+  push:
+    branches: [main]
+    paths: ['version/**']
+permissions:
+  contents: write
+concurrency: publication
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the files
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version version/latest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version refusée"; exit 1; }
+          # Created as a draft, then published once every file is there.
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Luminos Mail $version" --notes-file version/notes.txt --latest \
+            version/Luminos-Mail-Setup.exe version/latest.json
