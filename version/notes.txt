@@ -1,8 +1,14 @@
-Mise à jour automatique (application Windows)
+Luminos Mail arrive sur Mac
+- Une application pour les Mac récents (puce Apple) et les Mac Intel, sous
+  macOS 14 ou plus.
+- Même messagerie que sous Windows, avec les boutons, les menus, les
+  notifications et le trousseau de macOS.
+
+Mise à jour automatique
 - Quand une nouvelle version sort, un bouton violet apparaît dans l'en-tête.
   Un clic, une confirmation : l'application se ferme, se met à jour et se
   rouvre.
 - L'application vérifie au démarrage, puis toutes les 3 heures. Sans nouvelle
   version, rien ne s'affiche.
-- Chaque installateur est signé. Un fichier modifié est refusé.
+- Chaque mise à jour est signée. Un fichier modifié est refusé.
 - Les comptes, brouillons et réglages sont conservés.
