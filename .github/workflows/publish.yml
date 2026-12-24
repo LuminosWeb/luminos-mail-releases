@@ -1,5 +1,6 @@
-# Turns the content of version/ into a release. That folder is written by
-# `npm run publish:windows` in the private repository, which builds and signs.
+# Turns the content of version/ into a release, or completes the release of that
+# version with another system. That folder is written by `npm run release` in the
+# private repository, which builds, signs, and refuses to replace a published system.
 name: Publication
 on:
   push:
@@ -18,13 +19,22 @@ jobs:
           git init -q .
           git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: Create the release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           version=$(jq -er .version version/latest.json)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version refusée"; exit 1; }
-          # Created as a draft, then published once every file is there.
-          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Luminos Mail $version" --notes-file version/notes.txt --latest \
-            version/Luminos-Mail-Setup.exe version/latest.json
+          mapfile -t files < <(find version -type f ! -name latest.json ! -name notes.txt)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            # latest.json comes last: it announces files that are already there.
+            gh release upload "v$version" --clobber "${files[@]}"
+            gh release upload "v$version" --clobber version/latest.json
+            gh release edit "v$version" --notes-file version/notes.txt
+          else
+            # Created as a draft, then published once every file is there.
+            gh release create "v$version" --target "$GITHUB_SHA" \
+              --title "Luminos Mail $version" --notes-file version/notes.txt --latest \
+              "${files[@]}" version/latest.json
+          fi
